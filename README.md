@@ -41,6 +41,7 @@ pip install -r requirements.txt
 
 ```bash
 python scripts/init_data.py
+python scripts/update_market_data.py
 python scripts/create_daily_events.py
 python scripts/run_ai_predictions.py
 python scripts/settle_outcomes.py
@@ -54,6 +55,8 @@ python scripts/generate_reports.py
 ```bash
 python scripts/collect_features.py
 ```
+
+`update_market_data.py` は外部データ取得を行うため、通信できない環境では失敗することがあります。市場データが取得できない場合でも、予測フローは従来どおりダミー特徴量へフォールバックします。
 
 ## ディレクトリ構成
 
@@ -80,11 +83,14 @@ python scripts/collect_features.py
 | `data/master/ai_agents.csv` | AI予測チームのマスタです。 |
 | `data/master/ai_strategy_profiles.csv` | AIチームごとの戦略、参照特徴量、プロンプトパスを管理します。 |
 | `data/master/feature_catalog.csv` | 説明変数の辞書です。特徴量はカラム追加ではなく縦持ちで管理します。 |
+| `data/master/market_data_sources.csv` | 市場データ取得ソースの設定です。provider、symbol、fallback、出力先をCSVで管理します。 |
 | `data/events/prediction_events.csv` | 日次の予測イベントです。 |
 | `data/events/world_events.csv` | 世界情勢や材料イベントのメモです。初期値はダミーです。 |
 | `data/events/market_regimes.csv` | 日次の相場環境です。 |
 | `data/predictions/ai_predictions.csv` | AIごとの予測結果です。 |
 | `data/predictions/prediction_feature_values.csv` | 予測時点でAIが見ていた説明変数のスナップショットです。 |
+| `data/market/prices/*.csv` | 取得した市場データを正規化した日足CSVです。 |
+| `data/market/features/latest_market_features.csv` | 市場データから生成した最新特徴量です。予測時点の特徴量生成で優先利用します。 |
 | `data/outcomes/actual_outcomes.csv` | 翌日実績に相当するダミー結果です。 |
 | `data/outcomes/ai_prediction_scores.csv` | AI予測ごとの採点結果です。 |
 | `data/outcomes/ai_leaderboards.csv` | AIチーム別ランキングです。 |
@@ -114,6 +120,29 @@ python scripts/collect_features.py
 | `range_score` | 実績変動率が予測レンジ内なら10点、それ以外は0点です。 |
 | `scope_score` | 初期実装では10点固定です。将来、セクター変化率や市場変化率で拡張します。 |
 | `confidence_penalty` | 方向を外し、確信度80以上なら-10点、60以上なら-5点です。 |
+
+## データ取得設計
+
+データ取得は、`ganase/stock_market_index` の試行実装をベースにしています。考え方は次の通りです。
+
+- 取得ソースは `data/master/market_data_sources.csv` にCSVで定義します。
+- 各ソースから取得したOHLCVを `data/market/prices/<source_id>.csv` に保存します。
+- 価格CSVから `target_return_1d`、`target_return_5d`、`volume_ratio_20d`、`nikkei_return_1d` などを作り、`data/market/features/latest_market_features.csv` に保存します。
+- `run_ai_predictions.py` は、最新市場特徴量が存在すればそれを優先し、存在しない特徴量はダミー値に戻します。
+- 取得ステータスは `runtime/update_market_data_status.json` に保存します。`runtime/` はGit管理しません。
+
+現在の初期設定では、実取得確認済みの `source_nikkei225` だけを active にしています。日経平均は日経公式CSVから取得し、`nikkei_return_1d` に使います。
+
+NVDA、SOX、NASDAQ は候補ソースとして `market_data_sources.csv` に残していますが、初期状態では inactive です。この環境での検証では Yahoo chart が `429 Too Many Requests`、Stooq がブラウザ検証ページを返したため、安定ソースを確認してから有効化する方針です。
+
+実行例:
+
+```bash
+python scripts/update_market_data.py
+python scripts/update_market_data.py --source-id source_nikkei225
+```
+
+US系ソースを試す場合は、`data/master/market_data_sources.csv` の `is_active` を `true` にするか、`--source-id` で個別指定してください。
 
 ## レポート
 

@@ -1,0 +1,7 @@
+source_id,target_id,source_role,provider,symbol,fallback_provider,fallback_symbol,market,region,currency,output_path,is_active,notes
+source_nvda,target_nvda,target_price,yahoo_chart,NVDA,stooq_daily,nvda.us,US,US,USD,data/market/prices/source_nvda.csv,false,NVDAの日足候補。検証時はYahoo 429、Stooq JS検証に当たったため初期状態では無効。
+source_sox,target_sox,target_price_and_market_feature,yahoo_chart,^SOX,,,US,US,USD,data/market/prices/source_sox.csv,false,SOX指数候補。米国指数ソースを安定確認してから有効化する。
+source_nasdaq,,market_feature,yahoo_chart,^IXIC,,,US,US,USD,data/market/prices/source_nasdaq.csv,false,NASDAQ Composite候補。米国指数ソースを安定確認してから有効化する。
+source_nikkei225,,market_feature,nikkei_official_daily,nikkei225,,,JP,JP,JPY,data/market/prices/source_nikkei225.csv,true,日経公式日次CSV。nikkei_return_1dに使う。
+source_ai_capex_manual,target_ai_capex,theme_proxy,manual,,,,Global,Global,,,true,AI CAPEXテーマは将来、複数銘柄やニュース量から合成する。
+source_jp_defense_manual,target_jp_defense,theme_proxy,manual,,,,JP,JP,JPY,,true,日本防衛テーマは将来、防衛関連銘柄バスケットから合成する。

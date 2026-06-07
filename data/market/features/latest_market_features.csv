@@ -1,0 +1,2 @@
+feature_id,feature_name,target_id,feature_value_num,feature_value_text,feature_value_category,as_of_date,source_type,source_file,fetched_at
+feat_nikkei_return_1d,nikkei_return_1d,,-1.31,,,2026-06-05,market_api,data/market/prices/source_nikkei225.csv,2026-06-07T21:44:04+09:00

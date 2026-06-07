@@ -68,6 +68,24 @@ CSV_TABLES: dict[str, tuple[Path, list[str]]] = {
             "description",
         ],
     ),
+    "market_data_sources": (
+        DATA_DIR / "master" / "market_data_sources.csv",
+        [
+            "source_id",
+            "target_id",
+            "source_role",
+            "provider",
+            "symbol",
+            "fallback_provider",
+            "fallback_symbol",
+            "market",
+            "region",
+            "currency",
+            "output_path",
+            "is_active",
+            "notes",
+        ],
+    ),
     "prediction_events": (
         DATA_DIR / "events" / "prediction_events.csv",
         [
@@ -199,6 +217,21 @@ CSV_TABLES: dict[str, tuple[Path, list[str]]] = {
             "status",
         ],
     ),
+    "latest_market_features": (
+        DATA_DIR / "market" / "features" / "latest_market_features.csv",
+        [
+            "feature_id",
+            "feature_name",
+            "target_id",
+            "feature_value_num",
+            "feature_value_text",
+            "feature_value_category",
+            "as_of_date",
+            "source_type",
+            "source_file",
+            "fetched_at",
+        ],
+    ),
 }
 
 COMMON_VISIBLE_FEATURES = {
@@ -217,6 +250,9 @@ def ensure_directories() -> None:
         DATA_DIR / "predictions",
         DATA_DIR / "outcomes",
         DATA_DIR / "game",
+        DATA_DIR / "market",
+        DATA_DIR / "market" / "features",
+        DATA_DIR / "market" / "prices",
         PROMPTS_DIR,
         REPORTS_DIR,
     }:
@@ -375,6 +411,52 @@ def direction_from_change(change_pct: float) -> str:
 
 
 def feature_value(event_id: str, feature_name: str) -> tuple[str, str, str]:
+    num, text, category, _ = feature_value_with_source(event_id, feature_name)
+    return num, text, category
+
+
+def feature_value_with_source(event_id: str, feature_name: str) -> tuple[str, str, str, str]:
+    market_value = latest_market_feature_value(event_id, feature_name)
+    if market_value:
+        return market_value
+    num, text, category = dummy_feature_value(event_id, feature_name)
+    return num, text, category, "dummy"
+
+
+def latest_market_feature_value(event_id: str, feature_name: str) -> tuple[str, str, str, str] | None:
+    target_id = target_id_from_event_id(event_id)
+    rows = read_rows("latest_market_features")
+    if not rows:
+        return None
+
+    matching = [row for row in rows if row.get("feature_name") == feature_name]
+    exact = [row for row in matching if target_id and row.get("target_id") == target_id]
+    global_rows = [row for row in matching if not row.get("target_id")]
+    candidates = exact or global_rows
+    if not candidates:
+        return None
+
+    row = sorted(candidates, key=lambda item: item.get("fetched_at", ""), reverse=True)[0]
+    num = row.get("feature_value_num", "")
+    text = row.get("feature_value_text", "")
+    category = row.get("feature_value_category", "")
+    if not any((num, text, category)):
+        return None
+    return num, text, category, row.get("source_type", "market") or "market"
+
+
+def target_id_from_event_id(event_id: str) -> str:
+    try:
+        target_ids = [row["target_id"] for row in read_rows("targets") if row.get("target_id")]
+    except Exception:
+        return ""
+    for target_id in sorted(target_ids, key=len, reverse=True):
+        if event_id.endswith(f"_{target_id}"):
+            return target_id
+    return ""
+
+
+def dummy_feature_value(event_id: str, feature_name: str) -> tuple[str, str, str]:
     rng = stable_random(f"feature::{event_id}::{feature_name}")
 
     if feature_name == "target_return_1d":
@@ -442,7 +524,7 @@ def prediction_feature_rows(
         else:
             importance = 0
 
-        num, text, category = feature_value(event_id, feature["feature_name"])
+        num, text, category, source_type = feature_value_with_source(event_id, feature["feature_name"])
         rows.append(
             {
                 "prediction_id": prediction_id,
@@ -451,7 +533,7 @@ def prediction_feature_rows(
                 "feature_value_text": text,
                 "feature_value_category": category,
                 "as_of_datetime": as_of_datetime,
-                "source_type": "dummy",
+                "source_type": source_type,
                 "visible_to_agent": visible,
                 "agent_importance_score": importance,
             }
