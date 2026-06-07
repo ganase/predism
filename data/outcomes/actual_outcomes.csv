@@ -1,0 +1,5 @@
+outcome_id,event_id,actual_open,actual_close,actual_change_pct,actual_direction,sector_change_pct,market_change_pct,outcome_note
+outcome_event_2026-06-08_target_nvda,event_2026-06-08_target_nvda,81.98,83.72,2.12,up,1.55,0.85,初期実装用のダミー実績。実データAPI接続時に置き換える。
+outcome_event_2026-06-08_target_sox,event_2026-06-08_target_sox,107.04,105.52,-1.42,down,-0.99,-0.3,初期実装用のダミー実績。実データAPI接続時に置き換える。
+outcome_event_2026-06-08_target_ai_capex,event_2026-06-08_target_ai_capex,120.37,123.32,2.45,up,2.04,1.49,初期実装用のダミー実績。実データAPI接続時に置き換える。
+outcome_event_2026-06-08_target_jp_defense,event_2026-06-08_target_jp_defense,129.21,128.93,-0.22,flat,0.06,-0.33,初期実装用のダミー実績。実データAPI接続時に置き換える。

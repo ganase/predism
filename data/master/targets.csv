@@ -1,0 +1,5 @@
+target_id,target_type,target_name,ticker,market,region,sector,theme,currency,description,is_active
+target_nvda,stock,NVIDIA,NVDA,US,US,semiconductor,AI_CAPEX,USD,AI計算需要と半導体設備投資を代表する大型株。,true
+target_sox,index,SOX Index,SOX,US,US,semiconductor,AI_CAPEX,USD,米国半導体株のセンチメントを測る指数。,true
+target_ai_capex,theme,AI CAPEX,,Global,Global,AI infrastructure,AI_CAPEX,,AIデータセンター、GPU、電力、冷却を含む設備投資テーマ。,true
+target_jp_defense,theme,Japan Defense,,JP,JP,defense,defense,JPY,日本の防衛、宇宙、レーダー、重工関連テーマ。,true

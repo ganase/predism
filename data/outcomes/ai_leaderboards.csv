@@ -1,0 +1,9 @@
+leaderboard_id,period_start,period_end,target_scope,ai_agent_id,prediction_count,direction_hit_rate,avg_magnitude_error,avg_total_score,rank
+leaderboard_all_2026-06-08_2026-06-08_agent_technical_trader,2026-06-08,2026-06-08,all,agent_technical_trader,4,0.75,1.3975,66.025,1
+leaderboard_all_2026-06-08_2026-06-08_agent_contrarian,2026-06-08,2026-06-08,all,agent_contrarian,4,0.5,1.2925,54.575,2
+leaderboard_all_2026-06-08_2026-06-08_agent_news_reactor,2026-06-08,2026-06-08,all,agent_news_reactor,4,0.5,1.7,49.25,3
+leaderboard_all_2026-06-08_2026-06-08_agent_macro_hawk,2026-06-08,2026-06-08,all,agent_macro_hawk,4,0.25,2.1825,27.925,4
+leaderboard_all_2026-06-08_2026-06-08_agent_risk_manager,2026-06-08,2026-06-08,all,agent_risk_manager,4,0.25,2.5925,27.6,5
+leaderboard_all_2026-06-08_2026-06-08_agent_theme_hunter,2026-06-08,2026-06-08,all,agent_theme_hunter,4,0.25,2.2275,25.75,6
+leaderboard_all_2026-06-08_2026-06-08_agent_mean_reverter,2026-06-08,2026-06-08,all,agent_mean_reverter,4,0,1.53,22.2,7
+leaderboard_all_2026-06-08_2026-06-08_agent_momentum_rider,2026-06-08,2026-06-08,all,agent_momentum_rider,4,0,2.4,11.15,8

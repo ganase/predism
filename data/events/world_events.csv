@@ -1,0 +1,4 @@
+world_event_id,event_datetime,event_type,region_scope,headline,summary,severity_score,market_direction_hint,source_url
+world_2026-06-07_risk_watch,2026-06-07 21:13:46,macro,Global,主要中銀の金利見通しを市場が再評価,金利、為替、グロース株の感応度を確認するためのダミー材料。,45,neutral,
+world_2026-06-07_ai_capex,2026-06-07 21:13:46,technology,US,AIインフラ投資への関心が継続,半導体、電力、冷却関連テーマの熱量を表すダミー材料。,60,risk_on,
+world_2026-06-07_geopolitics,2026-06-07 21:13:46,geopolitics,Global,地政学リスクの見出しが増加,Risk Managerが警戒するためのダミー材料。,55,risk_off,

@@ -1,0 +1,5 @@
+event_id,created_at,prediction_date,target_date,target_id,target_type,question_text,prediction_horizon,status
+event_2026-06-08_target_nvda,2026-06-07 21:13:49,2026-06-07,2026-06-08,target_nvda,stock,2026-06-08のNVIDIA（NVDA）は上がるか下がるか,1d,scored
+event_2026-06-08_target_sox,2026-06-07 21:13:49,2026-06-07,2026-06-08,target_sox,index,2026-06-08のSOX Indexは上がるか下がるか,1d,scored
+event_2026-06-08_target_ai_capex,2026-06-07 21:13:49,2026-06-07,2026-06-08,target_ai_capex,theme,2026-06-08のAI CAPEXテーマは強いか弱いか,1d,scored
+event_2026-06-08_target_jp_defense,2026-06-07 21:13:49,2026-06-07,2026-06-08,target_jp_defense,theme,2026-06-08のJapan Defenseテーマは強いか弱いか,1d,scored

@@ -1,0 +1,9 @@
+ai_agent_id,ai_agent_name,strategy_profile_id,model_name,temperature,is_active,description
+agent_macro_hawk,Macro Hawk,strategy_macro_hawk,dummy-rule-v1,0.2,true,金利、VIX、為替、主要指数を重視するマクロ型AI。
+agent_theme_hunter,Theme Hunter,strategy_theme_hunter,dummy-rule-v1,0.4,true,テーマ熱量と資金流入を重視するテーマ探索AI。
+agent_news_reactor,News Reactor,strategy_news_reactor,dummy-rule-v1,0.5,true,直近ニュースやイベント材料への反応を重視するAI。
+agent_technical_trader,Technical Trader,strategy_technical_trader,dummy-rule-v1,0.3,true,価格、出来高、短期リターンを重視するテクニカルAI。
+agent_mean_reverter,Mean Reverter,strategy_mean_reverter,dummy-rule-v1,0.35,true,短期的な行き過ぎの反動を狙う逆張りAI。
+agent_momentum_rider,Momentum Rider,strategy_momentum_rider,dummy-rule-v1,0.35,true,短期トレンドと出来高を追う順張りAI。
+agent_risk_manager,Risk Manager,strategy_risk_manager,dummy-rule-v1,0.2,true,損失回避を重視し、地政学リスクやVIX上昇を警戒するAI。
+agent_contrarian,Contrarian,strategy_contrarian,dummy-rule-v1,0.7,true,多数派や過熱テーマの反対側を検討するAI。
